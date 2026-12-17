@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Scrapbook | BitsOf Me</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* SCRAPBOOK HERO */
+        .scrapbook-hero {
+            background: #eee5d8;
+            text-align: center;
+            padding: 85px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scrapbook-hero h1 {
+            color: #594638;
+            font-size: 3.3rem;
+            margin: 15px 0;
+        }
+
+        .scrapbook-hero p {
+            color: #786657;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.7;
+        }
+
+        .decoration-one {
+            top: 30px;
+            left: 12%;
+            transform: rotate(-15deg);
+        }
+
+        .decoration-two {
+            bottom: 30px;
+            right: 12%;
+            transform: rotate(15deg);
+        }
+
+        /* MAIN CONTAINER */
+        .scrapbook-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 70px 25px;
+        }
+
+        .scrapbook-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .scrapbook-heading h2 {
+            color: #594638;
+            font-size: 2.1rem;
+            margin-bottom: 12px;
+        }
+
+        .scrapbook-heading p {
+            color: #897969;
+            line-height: 1.8;
+        }
+
+        /* PHOTO GALLERY */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            align-items: center;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 12px 12px 25px;
+            box-shadow: 0 5px 18px rgba(70, 50, 30, 0.13);
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .polaroid:nth-child(odd) {
+            transform: rotate(-3deg);
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 2;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            text-align: center;
+            color: #715c49;
+            font-family: Georgia, serif;
+            font-style: italic;
+            margin-top: 18px;
+            font-size: 1rem;
+        }
+
+        .tape {
+            position: absolute;
+            width: 75px;
+            height: 22px;
+            background: rgba(215, 195, 164, 0.65);
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-5deg);
+        }
+
+        /* LITTLE MOMENTS */
+        .memory-section {
+            margin-top: 100px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .memory-note {
+            padding: 35px;
+            background: #f7efe5;
+            border-radius: 5px 25px 5px 25px;
+            box-shadow: 4px 6px 15px rgba(70, 50, 30, 0.07);
+            transition: 0.3s;
+        }
+
+        .memory-note:hover {
+            transform: translateY(-6px);
+        }
+
+        .memory-note:nth-child(2) {
+            background: #edf0e7;
+        }
+
+        .memory-note:nth-child(3) {
+            background: #f2e8e8;
+        }
+
+        .memory-note:nth-child(4) {
+            background: #eee8f2;
+        }
+
+        .memory-note span {
+            font-size: 2rem;
+        }
+
+        .memory-note h3 {
+            color: #594638;
+            margin: 15px 0;
+        }
+
+        .memory-note p {
+            color: #786b5e;
+            line-height: 1.9;
+        }
+
+        /* LIFE LATELY */
+        .scrapbook-details {
+            margin-top: 100px;
+            background: #f4eee6;
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .scrapbook-details h2 {
+            color: #594638;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .details-intro {
+            color: #897969;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .detail-item {
+            padding: 25px 15px;
+            background: #fffaf4;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .detail-item span {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .detail-item h3 {
+            color: #594638;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .detail-item p {
+            color: #786b5e;
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        /* NOTES TO MYSELF */
+        .personal-notes {
+            margin-top: 100px;
+            padding: 50px 35px;
+            background: #edf0e7;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .personal-notes h2 {
+            color: #594638;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .note-paper {
+            max-width: 700px;
+            margin: auto;
+            padding: 35px;
+            background: #fffdf8;
+            border-radius: 8px;
+            box-shadow: 0 5px 18px rgba(70, 50, 30, 0.08);
+            text-align: left;
+        }
+
+        .note-paper p {
+            color: #786b5e;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .note-signature {
+            text-align: right;
+            color: #9b806b;
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+        /* THINGS TO REMEMBER */
+        .remember-section {
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        .remember-section h2 {
+            color: #594638;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .remember-section > p {
+            color: #897969;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .remember-list {
+            max-width: 750px;
+            margin: auto;
+            text-align: left;
+        }
+
+        .remember-item {
+            padding: 18px 22px;
+            margin-bottom: 15px;
+            background: #f7efe5;
+            border-left: 4px solid #b99a7b;
+            border-radius: 5px;
+            color: #715c49;
+            line-height: 1.7;
+        }
+
+        /* SURPRISE SECTION */
+        .surprise-section {
+            margin-top: 90px;
+            padding: 55px 25px;
+            text-align: center;
+            background: #79634f;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .surprise-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .surprise-section p {
+            color: #f0e5d9;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .surprise-button {
+            border: none;
+            padding: 14px 30px;
+            background: #f5e8d9;
+            color: #594638;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .surprise-button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        #surpriseMessage {
+            display: none;
+            margin: 25px auto 0;
+            max-width: 600px;
+            color: #fff1df;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 850px) {
+            .photo-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .detail-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .scrapbook-hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .photo-gallery,
+            .memory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scrapbook-container {
+                padding: 45px 18px;
+            }
+
+            .polaroid {
+                max-width: 380px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .memory-note {
+                padding: 25px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scrapbook-details,
+            .personal-notes {
+                padding: 35px 20px;
+            }
+
+            .note-paper {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        Bits<span>Of Me♡</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li> <a href="my-world.html">My World</a></li>
+        <li><a href="dreams.html">My Dreams</a></li>
+        <li><a href="scrapbook.html" class="active">Scrapbook</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+    <!-- HERO SECTION -->
+    <section class="scrapbook-hero">
+
+        <span class="hero-decoration decoration-one">🎀</span>
+        <span class="hero-decoration decoration-two">🌷</span>
+
+        <h1>My Little Scrapbook 📸</h1>
+
+        <p>
+            A collection of moments, memories, and little pieces
+            of my everyday life. Some things are too special
+            to leave behind.
+        </p>
+
+    </section>
+
+
+    <main class="scrapbook-container">
+
+
+        <!-- PHOTO MEMORIES -->
+        <section>
+
+            <div class="scrapbook-heading">
+
+                <h2>Captured Little Moments ♡</h2>
+
+                <p>
+                    A few pictures from my camera roll that
+                    I never want to forget.
+                </p>
+
+            </div>
+
+
+            <div class="photo-gallery">
+
+                <div class="polaroid">
+                    <span class="tape"></span>
+
+                    <img src="image/photo_2026-12-07_23-44-03.jpg"
+                        alt="A favorite personal memory">
+
+                    <p class="photo-caption">
+                        A little moment of happiness ♡
+                    </p>
+                </div>
+
+
+                <div class="polaroid">
+                    <span class="tape"></span>
+
+                    <img src="image/music.jpg"
+                        alt="A special photograph">
+
+                    <p class="photo-caption">
+                        One for the memories 🌷
+                    </p>
+                </div>
+
+
+                <div class="polaroid">
+                    <span class="tape"></span>
+
+                    <img src="image/photo_11.jpg"
+                        alt="Yordi's photograph">
+
+                    <p class="photo-caption">
+                        Just being me 
+                    </p>
+                </div>
+
+
+                <div class="polaroid">
+                    <span class="tape"></span>
+
+                    <img src="image/nature.jpg"
+                        alt="A nature memory">
+
+                    <p class="photo-caption">
+                        A moment worth keeping 🤎
+                    </p>
+                </div>
+
+
+                <div class="polaroid">
+                    <span class="tape"></span>
+
+                    <img src="image/movie.jpg"
+                        alt="A favorite everyday moment">
+
+                    <p class="photo-caption">
+                        A day to remember 🌸
+                    </p>
+                </div>
+
+
+                <div class="polaroid">
+                    <span class="tape"></span>
+
+                    <img src="image/cat.jpg"
+                        alt="A cute memory">
+
+                    <p class="photo-caption">
+                        One of my favorite little memories 💌
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- LITTLE MOMENTS -->
+        <section class="memory-section">
+
+            <div class="scrapbook-heading">
+
+                <h2>Little Moments from My Life 💌</h2>
+
+                <p>
+                    Every milestone in our lives doesn't need to be celebrated.
+                     Sometimes regular days turn into unforgettable memories.
+                </p>
+
+            </div>
+
+
+            <div class="memory-grid">
+
+                <article class="memory-note">
+
+                    <span>🏡</span>
+
+                    <h3>Days at Home</h3>
+
+                  Among those days that I remember fondly, there are some spent just
+                   being at home, enjoying the comfort of my personal space. 
+                    <p>
+                    
+                    </p>
+
+                </article>
+                <article class="memory-note">
+                    <span>👭</span>
+                    <h3>Spending Time with My People</h3>
+                    <p>
+                        Unpredictable conversations,
+                         jokes and laughs shared with the people around me, who I consider closest. 
+                    </p>
+
+                </article>
+                <article class="memory-note">
+
+                    <span>📸</span>
+
+                    <h3>Unplanned Photoshoots</h3>
+
+                    <p>
+                       At some point, I decide to take photos but without any specific purpose. Then, looking at them later, 
+                       I recall all the details of that particular day.
+                    </p>
+
+                </article>
+
+
+                <article class="memory-note">
+
+                    <span>🌱</span>
+
+                    <h3>Growing Up</h3>
+
+                    <p>
+                       The one thing that I'm sure about is the fact that 
+                       I'm different now from how I used to be a couple of years ago. I'm growing up,
+                        learning new things and making mistakes on the way.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- LIFE LATELY -->
+        <section class="scrapbook-details">
+
+            <h2>Life Lately ☁️</h2>
+
+            <p class="details-intro">
+                It's only little things going on in my life lately.
+            </p>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+
+                    <span>💻</span>
+
+                    <h3>University Life</h3>
+
+                    <p>
+                       Exploring new things and overcoming 
+                       the milestones of Software Engineering course.
+                    </p>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>📚</span>
+
+                    <h3>Learning</h3>
+
+                    <p>
+                        Working on self-development and 
+                        trying to learn something new daily
+                    </p>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>📷</span>
+
+                    <h3>Taking Pictures</h3>
+
+                    <p>
+                        Capturing small moments of those days
+                       which I may want to remember in the future.
+                    </p>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>🌷</span>
+
+                    <h3>Enjoying  My Life</h3>
+
+                    <p>
+                       Finding time to relax and enjoy life.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- NOTES TO MYSELF -->
+        <section class="personal-notes">
+
+            <div class="scrapbook-heading">
+
+                <h2>A Little Note to Myself 📝</h2>
+
+                <p>
+                    Something which
+                     I would like to remind myself occasionally.
+                </p>
+
+            </div>
+
+
+            <div class="note-paper">
+
+                <p>
+                    Dear Yordi,
+                </p>
+
+                <p>
+                   You're not supposed to know everything and everything right away.
+                    Making mistakes, changing your mind and spending some time is normal.
+
+                </p>
+
+                <p>
+                 Never stop exploring, trying and doing what's best for you. 
+                 Don't compare your progress with somebody else's
+                  and be proud of the little achievements.   
+                </p>
+
+                <p>
+                    There are so many things left to see, so many places to go and experiences to gain.
+                     Enjoy where you are and work on getting somewhere.
+                </p>
+
+                <p>
+                   Please remember about
+                    small beautiful moments along the way.
+                </p>
+
+                <p class="note-signature">
+                    Love, Yordi ♡
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- THINGS I WANT TO REMEMBER -->
+        <section class="remember-section">
+
+            <h2> Remember These Things🌸</h2>
+
+            <p>
+               Some thoughts about what truly matters.
+            </p>
+
+
+            <div class="remember-list">
+
+                <div class="remember-item">
+                    ♡ It is fine to have peaceful days and to cherish solitude.
+                </div>
+
+                <div class="remember-item">
+                    ♡ Those who make me smile deserve to be around me.
+                </div>
+
+                <div class="remember-item">
+                   ♡ Little steps are progress too.
+                </div>
+
+                <div class="remember-item">
+                   ♡ I do not have to have everything sorted out.
+                </div>
+
+                <div class="remember-item">
+                    ♡ There will always be new things to discover and explore.
+                </div>
+
+                <div class="remember-item">
+                    ♡ Life is not happening after I accomplish my dreams; it is here and now.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        
+
+
+    </main>
+
+
+    <!-- CAT MASCOT -->
+    <div class="cat-mascot" id="catMascot">
+    <div class="cat-message" id="catMessage">
+      Meow! Welcome to Yordi's world. 🐾
+    </div>
+    <button class="cat-button" id="catButton" aria-label="Say hello to the cat mascot">
+      🐈
+    </button>
+    </div>
+
+<footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h2>BitsOf Me♡</h2>
+        <p>
+          Little moments, big dreams,
+          endless possibilities.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="my-world.html">My World</a>
+        <a href="scrapbook.html">Scrapbook</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        © 2026 BitsOf Me.
+        Made with ♡ by Yordi.
+      </p>
+    </div>
+  </footer>
+   
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js"></script>
+
+    
+</body>
+
+</html>

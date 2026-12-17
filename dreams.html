@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dreams | BitsOf Me</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* MY DREAMS PAGE */
+    .dream-hero {
+      background: #eee5d8;
+      padding: 100px 25px;
+      text-align: center;
+    }
+    .dream-hero span {
+      color: #987b62;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .dream-hero h1 {
+      font-size: 3.5rem;
+      color: #594638;
+      margin: 20px 0;
+    }
+    .dream-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #786657;
+      line-height: 1.9;
+    }
+    .dream-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 75px 25px;
+    }
+    .dream-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .dream-heading h2 {
+      color: #594638;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+    .dream-heading p {
+      color: #897969;
+      line-height: 1.8;
+    }
+    /* DREAM CARDS */
+    .dream-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .dream-card {
+      background: #f8f3ec;
+      border-radius: 16px;
+      padding: 30px;
+      border: 1px solid #e9dfd2;
+      transition: 0.3s;
+      position: relative;
+    }
+    .dream-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(70, 50, 30, 0.12);
+    }
+    .dream-card .icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    .dream-card h3 {
+      color: #594638;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+    .dream-card p {
+      color: #786b5e;
+      line-height: 1.8;
+    }
+    .dream-card .dream-label {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 7px 14px;
+      background: #e9dfd2;
+      color: #79634f;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+    /* DREAM BOARD */
+    .dream-board {
+      margin-top: 100px;
+      padding: 55px 35px;
+      background: #f4eee6;
+      border-radius: 20px;
+    }
+    .board-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .board-title h2 {
+      color: #594638;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .board-title p {
+      color: #786b5e;
+    }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .board-item {
+      background: #fffaf4;
+      padding: 25px 15px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 3px 5px 12px rgba(70, 50, 30, 0.07);
+      transition: 0.3s;
+    }
+    .board-item:hover {
+      transform: rotate(-2deg) scale(1.04);
+    }
+    .board-item span {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 15px;
+    }
+    .board-item h3 {
+      color: #594638;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .board-item p {
+      color: #897969;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    /* TRAVEL SECTION */
+    .travel-section {
+      margin-top: 100px;
+    }
+    .travel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .travel-card {
+      position: relative;
+      min-height: 270px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 25px;
+      background: #e8dfd3;
+      transition: 0.3s;
+    }
+    .travel-card:hover {
+      transform: translateY(-7px);
+    }
+    .travel-card .travel-icon {
+      position: absolute;
+      top: 35px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 4.5rem;
+    }
+    .travel-card .travel-info {
+      background: rgba(255, 250, 244, 0.92);
+      width: 100%;
+      padding: 18px;
+      border-radius: 10px;
+      position: relative;
+    }
+    .travel-info h3 {
+      color: #594638;
+      margin-bottom: 7px;
+    }
+    .travel-info p {
+      color: #786b5e;
+      font-size: 0.9rem;
+    }
+    /* MY PERSONAL PROMISE */
+    .promise-section {
+      margin-top: 100px;
+      padding: 55px 30px;
+      background: #79634f;
+      color: white;
+      border-radius: 20px;
+      text-align: center;
+    }
+    .promise-section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .promise-section p {
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.9;
+      color: #f0e5d9;
+    }
+    .promise-section .signature {
+      margin-top: 25px;
+      font-style: italic;
+      color: #eadccf;
+    }
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 850px) {
+      .dream-grid,
+      .travel-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .board-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 550px) {
+      .dream-hero h1 {
+        font-size: 2.4rem;
+      }
+      .dream-grid,
+      .travel-grid {
+        grid-template-columns: 1fr;
+      }
+      .dream-container {
+        padding: 45px 18px;
+      }
+      .dream-board {
+        padding: 35px 18px;
+      }
+      .board-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="logo">
+      Bits<span>Of Me♡</span>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+      ☰
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="my-world.html">My World</a>
+      <a href="dreams.html" class="active">My Dreams</a>
+      <a href="scrapbook.html">Scrapbook</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <!-- HERO SECTION -->
+  <section class="dream-hero">
+    <span>My Future • My Goals • My Journey</span>
+    <h1>Dream Big, Yordi ✨</h1>
+    <p>
+      Between who I am today and my future self lies the world of beautiful dreams. 
+      This is a list of things that I dream about.
+    </p>
+  </section>
+  <main class="dream-container">
+    <!-- MY BIG DREAMS -->
+    <section>
+      <div class="dream-heading">
+        <h2>Dreams That I Have 🌷</h2>
+        <p>
+        Every dream starts from 
+        a small hope and courage to make the first step.
+        </p>
+      </div>
+      <div class="dream-grid">
+        <article class="dream-card">
+          <div class="icon">💻</div>
+          <h3>Be a Software Developer</h3>
+          <p>
+            I dream of becoming a great software developer, developing useful
+             applications and creating interesting technology.
+          </p>
+          <span class="dream-label">Career Dream</span>
+        </article>
+        <article class="dream-card">
+          <div class="icon">👗</div>
+          <h3>Explore Fashion Design</h3>
+          <p>
+             I would like to discover the 
+             fashion industry and create something new and interesting.
+          </p>
+          <span class="dream-label"> Dream for Creativity</span>
+        </article>
+        <article class="dream-card">
+          <div class="icon">✈️</div>
+          <h3>Travel the World</h3>
+          <p>
+            I dream of traveling to all the beautiful places in the world, 
+            exploring the culture and making photos.
+          </p>
+          <span class="dream-label">Dream of Traveling</span>
+        </article>
+        <article class="dream-card">
+          <div class="icon">🎓</div>
+          <h3>Continue My Education</h3>
+          <p>
+           Keep Studying and Developing Myself
+           I dream of keeping studying, improving my knowledge 
+           and discovering new educational possibilities.
+          </p>
+          <span class="dream-label">Education Dream</span>
+        </article>
+        <article class="dream-card">
+          <div class="icon">🌱</div>
+          <h3>Be My Best Self</h3>
+          <p>
+            I  want to be more confident, independent, disciplined,
+             and brave enough to experience new things.
+
+          </p>
+          <span class="dream-label">Personal Growth</span>
+        </article>
+        <article class="dream-card">
+          <div class="icon">🏡</div>
+          <h3>Create a Beautiful Life</h3>
+          <p>
+            I want to create an amazing life full of peace,
+             happiness, and love, great experiences and people who make life beautiful.
+          </p>
+          <span class="dream-label">Life Dream</span>
+        </article>
+      </div>
+    </section>
+    <!-- MY DREAM BOARD -->
+    <section class="dream-board">
+      <div class="board-title">
+        <h2>My Little Dream Board ✨</h2>
+        <p>
+          Just a few things I wish to experience someday.
+        </p>
+      </div>
+      <div class="board-grid">
+        <div class="board-item">
+          <span>🌍</span>
+          <h3>Explore the World</h3>
+          <p>See new locations and learn about new cultures.</p>
+        </div>
+        <div class="board-item">
+          <span>💼</span>
+          <h3>Dream Career</h3>
+          <p>Make a dream career that I will enjoy making</p>
+        </div>
+        <div class="board-item">
+          <span>📸</span>
+          <h3>Capture Memories</h3>
+          <p>Preserve beautiful memories in photographs.</p>
+        </div>
+        <div class="board-item">
+          <span>👗</span>
+          <h3>Fashion Journey</h3>
+          <p>Learn, design and discover my own fashion style.</p>
+        </div>
+        <div class="board-item">
+          <span>🎓</span>
+          <h3>Learn More</h3>
+          <p>Grow myself through education.</p>
+        </div>
+        <div class="board-item">
+          <span>💻</span>
+          <h3>Build Projects</h3>
+          <p>Create amazing digital experiences.</p>
+        </div>
+        <div class="board-item">
+          <span>❤️</span>
+          <h3>Make My Dear Ones Happy</h3>
+          <p>Share my joy with people I love.</p>
+        </div>
+        <div class="board-item">
+          <span>🌸</span>
+          <h3>Enjoy Life</h3>
+          <p>Appreciate Small moment of life.</p>
+        </div>
+      </div>
+    </section>
+    <!-- TRAVEL BUCKET LIST -->
+    <section class="travel-section">
+      <div class="dream-heading">
+        <h2>My Travel Bucket List ✈️</h2>
+        <p>
+          There are so many beautiful locations that I would like to visit. Below there are
+           three of those places that I dream to see one day.
+
+        </p>
+      </div>
+      <div class="travel-grid">
+        <article class="travel-card">
+          <div class="travel-icon">🗼</div>
+          <div class="travel-info">
+            <h3>Paris, France</h3>
+            <p>
+              To enjoy the beautiful streets,
+              fashion, and romantic enviroment.
+            </p>
+          </div>
+        </article>
+        <article class="travel-card">
+          <div class="travel-icon">🏯</div>
+          <div class="travel-info">
+            <h3>Tokyo, Japan</h3>
+            <p>
+              To experience the culture,modern
+              technology, and beautiful city life.
+            </p>
+          </div>
+        </article>
+        <article class="travel-card">
+          <div class="travel-icon">🏝️</div>
+          <div class="travel-info">
+            <h3>Maldives</h3>
+            <p>
+              To enjoy beautiful beaches,
+              beautiful views, and relaxing enviroment.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- MY PROMISE -->
+    <section class="promise-section">
+      <h2>A Promise to Myself 🤎</h2>
+      <p>
+       I know that dreams require a lot of time, hard work, patience and bravery.
+        I won't manage to achieve everything immediately but 
+        I promise to continue learning and dreaming about what is ahead of me.
+      </p>
+      <div class="signature">
+        One step at a time. With love, Yordi ♡
+      </div>
+    </section>
+  </main>
+  <!-- CAT MASCOT -->
+  <div class="cat-mascot" id="catMascot">
+   <div class="cat-message" id="catMessage">
+    Meow! Nice to meet you! 🐾
+   </div>
+   <button class="cat-button" id="catButton" aria-label="Say hello to the cat mascot">
+    🐈
+   </button>
+  </div>
+  <!-- FOOTER -->
+  <footer class="footer">
+   <div class="footer-content">
+    <div class="footer-brand">
+     <h2>BitsOf Me ♡</h2>
+     <p>
+      Little moments, big dreams,
+      endless possibilities.
+     </p>
+    </div>
+    <div class="footer-links">
+     <a href="index.html">Home</a>
+     <a href="about.html">About</a>
+     <a href="my-world.html">My World</a>
+     <a href="scrapbook.html">Scrapbook</a>
+     <a href="contact.html">Contact</a>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p>
+     © 2026 BitsOf Me. Made with ♡ by Yordi.
+    </p>
+   </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

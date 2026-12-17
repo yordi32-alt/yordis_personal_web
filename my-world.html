@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My World | BitsOf Me</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* MY WORLD PAGE */
+    .world-hero {
+      padding: 90px 25px;
+      text-align: center;
+      background: #eee5d8;
+    }
+    .world-hero .small-title {
+      color: #987b62;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .world-hero h1 {
+      font-size: 3.5rem;
+      color: #594638;
+      margin: 20px 0;
+    }
+    .world-hero p {
+      max-width: 600px;
+      margin: auto;
+      color: #786657;
+      line-height: 1.8;
+    }
+    .world-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 70px 25px;
+    }
+    .world-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .world-heading h2 {
+      font-size: 2.2rem;
+      color: #594638;
+      margin-bottom: 12px;
+    }
+    .world-heading p {
+      color: #897969;
+    }
+    /* HOBBY CARDS */
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .hobby-card {
+      background: #f8f3ec;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.4s;
+      box-shadow: 0 5px 18px rgba(70, 50, 30, 0.06);
+    }
+    .hobby-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(70, 50, 30, 0.12);
+    }
+    .hobby-card .hobby-icon {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: #e9dfd2;
+    }
+    .hobby-card:nth-child(2) .hobby-icon {
+      background: #e9e5dc;
+    }
+    .hobby-card:nth-child(3) .hobby-icon {
+      background: #e5e8dc;
+    }
+    .hobby-card:nth-child(4) .hobby-icon {
+      background: #f0e2dc;
+    }
+    .hobby-card:nth-child(5) .hobby-icon {
+      background: #e8e1ee;
+    }
+    .hobby-card:nth-child(6) .hobby-icon {
+      background: #e6e9e3;
+    }
+    .hobby-content {
+      padding: 25px;
+    }
+    .hobby-content h3 {
+      color: #594638;
+      margin-bottom: 12px;
+    }
+    .hobby-content p {
+      color: #786b5e;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+    /* MY HAPPY PLACE */
+    .happy-place {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      background: #f5eee5;
+      padding: 45px;
+      border-radius: 20px;
+      margin: 90px 0;
+    }
+    .happy-place-text {
+      flex: 1;
+    }
+    .happy-place-text h2 {
+      color: #594638;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .happy-place-text p {
+      color: #786b5e;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+    .happy-place-image {
+      flex: 1;
+    }
+    .happy-place-image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 9px 9px 0 #d9c9b8;
+    }
+    /* LITTLE THINGS */
+    .little-things {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .things-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+    .thing {
+      background: #faf6f0;
+      border: 1px solid #e9dfd2;
+      border-radius: 12px;
+      padding: 25px 15px;
+      color: #715c49;
+      transition: 0.3s;
+    }
+    .thing:hover {
+      background: #eee5d8;
+      transform: scale(1.04);
+    }
+    .thing span {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    /* QUOTE */
+    .world-quote {
+      text-align: center;
+      padding: 55px 25px;
+      background: #79634f;
+      border-radius: 18px;
+      color: white;
+    }
+    .world-quote h2 {
+      font-size: 1.8rem;
+      font-weight: normal;
+      line-height: 1.7;
+    }
+    .world-quote p {
+      margin-top: 18px;
+      color: #eadccf;
+      font-style: italic;
+    }
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 850px) {
+      .hobby-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .things-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .happy-place {
+        flex-direction: column;
+      }
+      .happy-place-image {
+        width: 100%;
+      }
+    }
+    @media (max-width: 550px) {
+      .world-hero h1 {
+        font-size: 2.4rem;
+      }
+      .hobby-grid {
+        grid-template-columns: 1fr;
+      }
+      .things-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .happy-place {
+        padding: 25px;
+      }
+      .world-container {
+        padding: 45px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="logo">
+      Bits<span>Of Me♡</span>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+      ☰
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="my-world.html" class="active">My World</a>
+      <a href="dreams.html">My Dreams</a>
+      <a href="scrapbook.html">Scrapbook</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <!-- HERO SECTION -->
+  <section class="world-hero">
+    <span class="small-title">Welcome to my little universe</span>
+    <h1>My World ♡</h1>
+    <p>
+      All those little things that I love, small hobbies that bring joy,
+     and everyday moments that give beauty to life.
+    </p>
+  </section>
+  <main class="world-container">
+    <!-- MY HOBBIES -->
+    <section>
+      <div class="world-heading">
+        <h2>Those Things That Make Me Happy</h2>
+        <p>
+          just a bit of everything that makes me, ME.
+        </p>
+      </div>
+      <div class="hobby-grid">
+        <div class="hobby-card">
+          <div class="hobby-icon">🎧</div>
+          <div class="hobby-content">
+            <h3>Music Is My Escape</h3>
+            <p>
+              At times all I need is just my favorite music
+               and my headphones., and a quiet moment to myself.
+              Music makes ordinary moments feel special.
+            </p>
+          </div>
+        </div>
+        <div class="hobby-card">
+          <div class="hobby-icon">🎬</div>
+          <div class="hobby-content">
+            <h3>Movie Lover</h3>
+            <p>
+              I just love to get immersed into fascinating stories, thrilling adventures, 
+              romantic scenes, and memorable characters.
+            </p>
+          </div>
+        </div>
+        <div class="hobby-card">
+          <div class="hobby-icon">🐱</div>
+          <div class="hobby-content">
+            <h3>Cat Lover</h3>
+            <p>
+             Cats – such sweet things! They have such adorable faces,
+              amusing actions, and lovely personalities.
+            </p>
+          </div>
+        </div>
+        <div class="hobby-card">
+          <div class="hobby-icon">🎨</div>
+          <div class="hobby-content">
+            <h3>Drawing & Art</h3>
+            <p>
+              It’s fun to express oneself creatively.
+               Drawing helps to create beauty from one’s imagination and thoughts.
+            </p>
+          </div>
+        </div>
+        <div class="hobby-card">
+          <div class="hobby-icon">💃</div>
+          <div class="hobby-content">
+            <h3>Dancing Alone</h3>
+            <p>
+              Put on a good song and suddenly my room
+              becomes a dance studio! I love dancing
+              freely and enjoying the moment.
+            </p>
+          </div>
+        </div>
+        <div class="hobby-card">
+          <div class="hobby-icon">🌿</div>
+          <div class="hobby-content">
+            <h3>Nature & Peace</h3>
+            <p>
+              Beautiful views, fresh air, and peaceful
+              surroundings remind me to appreciate the little things.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- MY HAPPY PLACE -->
+    <section class="happy-place">
+      <div class="happy-place-text">
+        <h2>My Happy Place 🏡</h2>
+        <p>
+          For me, a house is much more than just a building or home.
+           It is where I can be truly myself.
+        </p>
+        <p>
+         Every time i am at my home I have great fun doing what I like to do: watch movies, listen to music,simple coding,
+          let my imagination go wild or just have a nap.
+        </p>
+        <p>
+        Sometimes all I need for a perfect day is a peaceful day at home.
+        </p>
+      </div>
+      <div class="happy-place-image">
+        <img src="images/gallery/moment1.jpg" alt="A special moment from Yordi's life">
+      </div>
+    </section>
+    <!-- LITTLE THINGS I LOVE -->
+    <section class="little-things">
+      <div class="world-heading">
+        <h2>Little Things I Love ✨</h2>
+        <p>
+          Small things, big happiness.
+        </p>
+      </div>
+      <div class="things-grid">
+        <div class="thing">
+          <span>☕</span>
+          Cozy moments
+        </div>
+        <div class="thing">
+          <span>🌙</span>
+          Quiet nights
+        </div>
+        <div class="thing">
+          <span>📱</span>
+          Funny videos
+        </div>
+        <div class="thing">
+          <span>🛍️</span>
+          Fashion
+        </div>
+        <div class="thing">
+          <span>💤</span>
+          Sleeping
+        </div>
+        <div class="thing">
+          <span>🌸</span>
+          Beautiful things
+        </div>
+        <div class="thing">
+          <span>💻</span>
+          Learning to code
+        </div>
+        <div class="thing">
+          <span>❤️</span>
+          Time with loved ones
+        </div>
+      </div>
+    </section>
+    <!-- MY QUOTE -->
+    <section class="world-quote">
+      <h2>
+        "Happiness is not always about having everything.
+        Sometimes, it is about appreciating the little things."
+      </h2>
+      <p>— A little thought from Yordi ♡</p>
+    </section>
+  </main>
+  <!-- CAT MASCOT -->
+  <div class="cat-mascot" id="catMascot">
+    <div class="cat-message" id="catMessage">
+      Meow! Welcome to Yordi's world. 🐾
+    </div>
+    <button class="cat-button" id="catButton" aria-label="Say hello to the cat mascot">
+      🐈
+    </button>
+  </div>
+
+  <!-- FOOTER  -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h2>BitsOf Me♡</h2>
+        <p>
+          Little moments, big dreams,
+          endless possibilities.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="my-world.html">My World</a>
+        <a href="scrapbook.html">Scrapbook</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        © 2026 BitsOf Me.
+        Made with ♡ by Yordi.
+      </p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

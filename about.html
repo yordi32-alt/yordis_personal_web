@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>About Me | BitsOf Me</title>
+ <meta name="description" content="Get to know Yordi, her personality, education, interests and personal journey.">
+ <link rel="stylesheet" href="css/style.css">
+ <!-- Google Fonts -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ 
+ <style>
+  
+           /* ABOUT PAGE GENERAL STYLING */
+        
+  .about-hero {
+   padding: 90px 8%;
+   background-color: #eee6d9;
+   text-align: center;
+  }
+  .about-hero h1 {
+   font-family: 'Playfair Display', serif;
+   font-size: 55px;
+   color: #3e3028;
+   margin-bottom: 15px;
+  }
+  .about-hero h1 span {
+   color: #a17a58;
+   font-style: italic;
+  }
+  .about-hero p {
+   max-width: 650px;
+   margin: auto;
+   color: #76695d;
+   font-size: 15px;
+  }
+  .breadcrumb {
+   margin-bottom: 20px;
+   color: #9a8269;
+   font-size: 13px;
+  }
+  
+           /* PERSONAL INTRODUCTION */
+       
+  .about-story {
+   max-width: 1150px;
+   margin: auto;
+   padding: 100px 7%;
+   display: grid;
+   grid-template-columns: 1fr 1.2fr;
+   gap: 70px;
+   align-items: center;
+  }
+  .about-photo {
+   position: relative;
+  }
+  .about-photo img {
+   width: 100%;
+   height: 480px;
+   object-fit: cover;
+   border: 12px solid white;
+   box-shadow: 10px 10px 0 #dfd1bd;
+   transform: rotate(-3deg);
+  }
+  .photo-sticker {
+   position: absolute;
+   bottom: 20px;
+   right: -20px;
+   background: #e8d5d0;
+   padding: 15px 20px;
+   transform: rotate(5deg);
+   font-family: 'Playfair Display', serif;
+  }
+  .about-story-text h2 {
+   font-family: 'Playfair Display', serif;
+   font-size: 38px;
+   color: #3e3028;
+   margin-bottom: 20px;
+  }
+  .about-story-text h2 span {
+   color: #a17a58;
+  }
+  .about-story-text p {
+   font-size: 14px;
+   line-height: 2;
+   color: #76695d;
+   margin-bottom: 17px;
+  }
+  .signature {
+   font-family: 'Playfair Display', serif;
+   font-style: italic;
+   color: #a17a58;
+   font-size: 23px;
+   margin-top: 25px;
+  }
+  
+           /* PERSONALITY SECTION */
+       
+  .personality-section {
+   background: #f0eae0;
+   padding: 90px 7%;
+  }
+  .personality-grid {
+   max-width: 1100px;
+   margin: 50px auto 0;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 25px;
+  }
+  .personality-card {
+   background: white;
+   padding: 30px;
+   border-radius: 8px;
+   text-align: center;
+   transition: 0.3s;
+  }
+  .personality-card:hover {
+   transform: translateY(-8px);
+   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+  .personality-card .icon {
+   font-size: 35px;
+   margin-bottom: 15px;
+  }
+  .personality-card h3 {
+   font-family: 'Playfair Display', serif;
+   color: #3e3028;
+   margin-bottom: 10px;
+  }
+  .personality-card p {
+   color: #817367;
+   font-size: 13px;
+   line-height: 1.8;
+  }
+ 
+           /* EDUCATION TABLE */
+        
+  .education-section {
+   padding: 100px 7%;
+  }
+  .table-container {
+   max-width: 950px;
+   margin: 45px auto 0;
+   overflow-x: auto;
+  }
+  .education-table {
+   width: 100%;
+   border-collapse: collapse;
+   background: white;
+   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  }
+  .education-table th {
+   background: #725b48;
+   color: white;
+   padding: 18px;
+   text-align: left;
+   font-size: 13px;
+  }
+  .education-table td {
+   padding: 18px;
+   border-bottom: 1px solid #eee6d9;
+   font-size: 13px;
+   color: #66584c;
+  }
+  .education-table tr:hover {
+   background: #faf7f0;
+  }
+  .education-table tr:last-child td {
+   border-bottom: none;
+  }
+ 
+           /* INTERESTS SECTION */
+        
+  .interests-section {
+   background: #e8e4d8;
+   padding: 90px 7%;
+  }
+  .interests-table {
+   max-width: 850px;
+   margin: 45px auto 0;
+   width: 100%;
+   border-spacing: 0 12px;
+  }
+  .interests-table td {
+   background: white;
+   padding: 18px;
+   font-size: 14px;
+  }
+  .interests-table td:first-child {
+   border-radius: 8px 0 0 8px;
+   width: 70px;
+   text-align: center;
+   font-size: 25px;
+  }
+  .interests-table td:last-child {
+   border-radius: 0 8px 8px 0;
+   color: #76695d;
+  }
+  
+           /* PERSONAL MESSAGE FORM */
+        
+  .message-section {
+   padding: 100px 7%;
+   background: #faf7f0;
+  }
+  .message-box {
+   max-width: 700px;
+   margin: auto;
+   background: white;
+   padding: 45px;
+   border-radius: 10px;
+   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+  }
+  .message-box h3 {
+   font-family: 'Playfair Display', serif;
+   font-size: 28px;
+   text-align: center;
+   color: #3e3028;
+   margin-bottom: 10px;
+  }
+  .message-box>p {
+   text-align: center;
+   font-size: 13px;
+   color: #817367;
+   margin-bottom: 30px;
+  }
+  .form-group {
+   margin-bottom: 20px;
+  }
+  .form-group label {
+   display: block;
+   font-size: 13px;
+   font-weight: 600;
+   color: #51463d;
+   margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+   width: 100%;
+   padding: 13px;
+   border: 1px solid #dfd1bd;
+   border-radius: 5px;
+   outline: none;
+   background: #faf7f0;
+   font-family: 'DM Sans', sans-serif;
+   font-size: 13px;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+   border-color: #a17a58;
+   box-shadow: 0 0 5px rgba(161, 122, 88, 0.2);
+  }
+  .form-group textarea {
+   height: 120px;
+   resize: vertical;
+  }
+  .submit-btn {
+   width: 100%;
+   padding: 14px;
+   background: #725b48;
+   color: white;
+   border: none;
+   border-radius: 30px;
+   cursor: pointer;
+   font-weight: 600;
+   transition: 0.3s;
+  }
+  .submit-btn:hover {
+   background: #3e3028;
+   transform: translateY(-3px);
+  }
+  #formResponse {
+   margin-top: 15px;
+   text-align: center;
+   font-size: 13px;
+   color: #657653;
+  }
+ 
+           /* RESPONSIVE DESIGN */
+        
+  @media screen and (max-width: 768px) {
+   .about-hero h1 {
+    font-size: 40px;
+   }
+   .about-story {
+    grid-template-columns: 1fr;
+    gap: 45px;
+   }
+   .about-photo img {
+    height: 380px;
+   }
+   .personality-grid {
+    grid-template-columns: 1fr;
+   }
+   .message-box {
+    padding: 25px;
+   }
+  }
+ </style>
+</head>
+<body>
+ 
+         <!-- NAVIGATION BAR -->
+   
+ <header class="navbar">
+  <div class="logo">
+   Bits<span>Of Me♡</span>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+   ☰
+  </button>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html" class="active">About Me</a>
+   <a href="my-world.html">My World</a>
+   <a href="dreams.html">My Dreams</a>
+   <a href="scrapbook.html">Scrapbook</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </header>
+ </header>
+ <main>
+  
+             <!-- ABOUT HERO -->
+       
+  <section class="about-hero">
+   <div class="breadcrumb">
+    Home / About Me
+   </div>
+   <p class="small-heading">A LITTLE INTRODUCTION</p>
+   <h1>
+    The girl behind
+    <span>the stories.</span>
+   </h1>
+   <p>
+    I'm just Yordi. I have my own little interests,
+    big dreams, and a lot of things I still want to
+    learn and experience. I enjoy the simple things,
+     love being myself, and take life one day at a time.
+   </p>
+  </section>
+ 
+             <!-- MY STORY -->
+       
+  <section class="about-story">
+   <div class="about-photo">
+    <img src="image/photo_13.jpg" alt="Yordi's personal photograph">
+    <div class="photo-sticker">
+     Just me ♡
+    </div>
+   </div>
+   <div class="about-story-text">
+    <p class="small-heading">HELLO, NICE TO MEET YOU!</p>
+    <h2>
+     I'm Yordi,
+     <span>and this is my story.</span>
+    </h2>
+    <p>
+      MY name is Yordanos Getachew,
+     I am a third year of Software Engineering student in Bahir Dar University. 
+     As a software Engineering student i expected alot from my self. For that reason
+     I'm still learning and exploring the world of technology and there is always something new that makes me curious.
+    </p>
+    <p>
+      In my social life i look like little shy when I first meet people but once
+      I am comfortable and especially around my friends and family I am very talkative , funny and full of energy as a person.
+    </p>
+    <p>
+    In most of my free times I enjoy listening to music, watching movies, drawing, checking out fashion 
+    and sometimes dancing alone in my room. and the main part is how i love cats.
+    the thing i love the most from my self is i do not need big moments to feel good.
+     maybe I only have to around nature wto be feel gerat.
+    </p>
+    <p>
+      The other side of me is
+     I'm a bit of a homebody; I love being comfortable in my own place doing whatever makes me happy.
+      Sometimes it’s just watching a good movie, listening to my favorite songs or having a peaceful evening. 
+     That works  for me.
+    </p>
+    <p>
+    I don’t have it to figured all out yet, but  I guess that’s ok. because
+    I have so many things I want to do, places I want to see, and dreams I'm follow. 
+    For now I'm just taking it one step at a time and enjoying the moments that i have.
+    </p>
+    <div class="signature">
+     With love, Yordi ♡
+    </div>
+   </div>
+  </section>
+  
+             <!-- MY PERSONALITY -->
+      
+  <section class="personality-section">
+   <div class="section-heading">
+    <p class="small-heading">A FEW THINGS ABOUT ME</p>
+    <h2>
+     My little
+     <em>personality.</em>
+    </h2>
+    <p>
+     Different sides of me that make me who I am.
+    </p>
+   </div>
+   <div class="personality-grid">
+    <div class="personality-card">
+     <div class="icon">🌷</div>
+     <h3>Quiet but Cheerful</h3>
+     <p>
+      I am quiet around new people but 
+      funny and cheerful with people 
+      I am comfortable with.
+     </p>
+    </div>
+    <div class="personality-card">
+     <div class="icon">🏡</div>
+     <h3>Home Lover</h3>
+     <p>
+      My home is my safe place. 
+      I like times of quiet and being at home.
+
+     </p>
+    </div>
+    <div class="personality-card">
+     <div class="icon">✨</div>
+     <h3>Dreamer</h3>
+     <p>
+      I have many dreams and hobbies.
+       I am looking forward to seeing 
+       what possibilities there are and what the future holds for me.
+     </p>
+    </div>
+   </div>
+  </section>
+  
+             <!-- EDUCATION TABLE -->
+        
+  <section class="education-section">
+   <div class="section-heading">
+    <p class="small-heading">MY LEARNING JOURNEY</p>
+    <h2>
+     Education &
+     <em>growth.</em>
+    </h2>
+    <p>
+     A small look at my educational journey so far.
+    </p>
+   </div>
+   <div class="table-container">
+    <table class="education-table">
+     <thead>
+      <tr>
+       <th>Stage</th>
+       <th>Institution</th>
+       <th>Field / Level</th>
+       <th>Status</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>High School</td>
+       <td>Durbete </td>
+       <td>Secondary Education</td>
+       <td>Completed</td>
+      </tr>
+      <tr>
+       <td>Elementary</td>
+       <td>Bitwoded </td>
+       <td>primary Education</td>
+       <td>Completed</td>
+      </tr>
+      <tr>
+       <td>Preparatory</td>
+       <td>comminity school</td>
+       <td>Grade 12</td>
+       <td>Completed</td>
+      </tr>
+      <tr>
+       <td>University</td>
+       <td>Bahir Dar University</td>
+       <td>Software Engineering</td>
+       <td>Third Year</td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+ 
+             <!-- MY INTERESTS TABLE -->
+       
+  <section class="interests-section">
+   <div class="section-heading">
+    <p class="small-heading">THINGS THAT MAKE ME HAPPY</p>
+    <h2>
+     My favorite
+     <em>little things.</em>
+    </h2>
+    <p>
+     My interests, and why I like them.
+    </p>
+   </div>
+   <table class="interests-table">
+    <tbody>
+     <tr>
+      <td>🎵</td>
+      <td>
+       <strong>Music</strong><br>
+       Music turns ordinary moments into special moments.
+      </td>
+     </tr>
+     <tr>
+      <td>🎬</td>
+      <td>
+       <strong>Movies</strong><br>
+       I love getting lost in interesting stories.
+      </td>
+     </tr>
+     <tr>
+      <td>🐈</td>
+      <td>
+       <strong>Cats</strong><br>
+      I love their cute little personalities.
+      </td>
+     </tr>
+     <tr>
+      <td>🎨</td>
+      <td>
+       <strong>Drawing and Fashion</strong><br>
+       I like to explore creative ideas and styles…
+      </td>
+     </tr>
+     <tr>
+      <td>💻</td>
+      <td>
+       <strong>Coding</strong><br>
+       I like learning to build things with technology.
+      </td>
+     </tr>
+     <tr>
+      <td>🌿</td>
+      <td>
+       <strong>Nature</strong><br>
+       I get inspired by 
+       beautiful surroundings and peaceful places.
+      </td>
+     </tr>
+    </tbody>
+   </table>
+  </section>
+  
+         <!-- CAT MASCOT -->
+   
+  <div class="cat-mascot" id="catMascot">
+   <div class="cat-message" id="catMessage">
+    Meow! Nice to meet you! 🐾
+   </div>
+   <button class="cat-button" id="catButton" aria-label="Say hello to the cat mascot">
+    🐈
+   </button>
+  </div>
+  
+         <!-- FOOTER -->
+    
+  <footer class="footer">
+   <div class="footer-content">
+    <div class="footer-brand">
+     <h2>Yordi's Little World ♡</h2>
+     <p>
+      Little moments, big dreams,
+      endless possibilities.
+     </p>
+    </div>
+    <div class="footer-links">
+     <a href="index.html">Home</a>
+     <a href="about.html">About</a>
+     <a href="my-world.html">My World</a>
+     <a href="scrapbook.html">Scrapbook</a>
+     <a href="contact.html">Contact</a>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p>
+     © 2026 Yordi's Little World. Made with ♡ by Yordi.
+    </p>
+   </div>
+  </footer>
+ 
+
+    
+  <!-- JAVASCRIPT -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+</body>
+</html>
